@@ -1,5 +1,6 @@
 import java.util.Scanner;
-public class Main {
+
+public class RPS {
     public static void main(String[] args) {
         while (true) {
             Scanner scanner = new Scanner(System.in);
@@ -25,8 +26,24 @@ public class Main {
             } else {
                 System.out.println("Invalid move. Please try again.");
             }
-        }
-;;
+            if (playerMove.equals(player2Move)) {
+                System.out.println("It's a tie!");
+            } else if ((playerMove.equals("r") && player2Move.equals("s")) ||
+                       (playerMove.equals("p") && player2Move.equals("r")) ||
+                       (playerMove.equals("s") && player2Move.equals("p"))) {
+                System.out.println("Player 1 wins!");
+            } else {
+                System.out.println("Player 2 wins!");
+            }
+
+            System.out.println("Do you want to play again? (y/n): ");
+            String playAgain = scanner.nextLine();
+            if (!"y".equalsIgnoreCase(playAgain)) {
+                break;
+
+            }
+
         }
     }
 }
+
